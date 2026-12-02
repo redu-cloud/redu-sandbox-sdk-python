@@ -1,0 +1,53 @@
+[build-system]
+# 1.27: core metadata 2.4, so the license below is written as License-Expression with its License-File
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "redu-sandbox-sdk"
+version = "0.1.0"
+description = "Python client for the redu.cloud API: sandboxes, isolated machines for running commands."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "redu.cloud" }]
+keywords = ["redu", "sandbox", "cloud", "agents"]
+dependencies = ["httpx>=0.23,<1"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "mypy>=1.8"]
+
+[project.urls]
+Homepage = "https://redu.cloud"
+Documentation = "https://docs.redu.cloud/Services/sandboxes"
+Repository = "https://github.com/redu-cloud/redu-sandbox-sdk-python"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/redu_sandbox"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/redu_sandbox", "tests", "README.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-p no:cacheprovider"
+
+[tool.mypy]
+strict = true
+mypy_path = "src"
+files = ["src/redu_sandbox", "tests"]
